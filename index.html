@@ -4,11 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Portofolio Al Nazirul Mubin - Administrator Server Linux, Basis Data MySQL/MariaDB, dan Infrastruktur Jaringan MikroTik. Fresh Graduate D-IV TRKJ Politeknik Negeri Lhokseumawe.">
+  <meta name="description"
+    content="Portofolio Al Nazirul Mubin - Administrator Server Linux, Basis Data MySQL/MariaDB, dan Infrastruktur Jaringan MikroTik. Fresh Graduate D-IV TRKJ Politeknik Negeri Lhokseumawe.">
   <meta name="author" content="Al Nazirul Mubin">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#09090b">
   <meta property="og:title" content="Al Nazirul Mubin | Administrator Server & Jaringan">
-  <meta property="og:description" content="Portofolio Administrator Server, Basis Data & Infrastruktur Jaringan. Fresh Graduate D-IV TRKJ Politeknik Negeri Lhokseumawe.">
+  <meta property="og:description"
+    content="Portofolio Administrator Server, Basis Data & Infrastruktur Jaringan. Fresh Graduate D-IV TRKJ Politeknik Negeri Lhokseumawe.">
   <meta property="og:type" content="website">
   <title>Al Nazirul Mubin | Administrator Server & Jaringan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +45,7 @@
         <a href="#proyek">Proyek</a>
         <a href="#pengalaman">Pengalaman</a>
         <a href="#keahlian">Keahlian & Sertifikat</a>
-        <a href="https://github.com/alnazirul" target="_blank" rel="noopener noreferrer" class="mono">GitHub ↗</a>
+        <a href="https://github.com/alnazirul" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="#kontak">Kontak</a>
       </nav>
     </div>
@@ -62,12 +64,11 @@
           <div class="hero-header">
             <div class="profile-img-container">
               <img class="profile-img" src="profile.jpg" alt="Foto Profil Al Nazirul Mubin"
-                onerror="this.onerror=null;this.src='https://placehold.co/150x150/06b6d4/0f172a?text=ANM';">
+                onerror="this.onerror=null;this.src='https://placehold.co/150x150/18181b/fafafa?text=ANM';">
             </div>
             <div>
-              <span class="mono" style="font-size:0.875rem; color:var(--teal); font-weight:600;">FRESH GRADUATE D-IV
-                TRKJ</span>
-              <h2 style="font-size:1.5rem; font-weight:800; color:var(--ink); margin-top:0.2rem;">Al Nazirul Mubin</h2>
+              <div class="hero-tag">Fresh Graduate D-IV TRKJ</div>
+              <h2 class="hero-name">Al Nazirul Mubin</h2>
             </div>
           </div>
 
@@ -86,28 +87,87 @@
         </div>
 
         <figure class="diagram" style="margin:0">
-          <svg viewBox="0 0 400 260" role="img" aria-labelledby="dt">
-            <title id="dt">Diagram replikasi master-slave MariaDB dengan backup terjadwal dari slave</title>
-            <rect class="node" x="20" y="30" width="110" height="64" rx="8" />
-            <text x="75" y="58" text-anchor="middle" font-weight="600" font-size="14">Master DB</text>
-            <text x="75" y="78" text-anchor="middle" font-size="11" fill="#94a3b8">Rumah Sakit</text>
-            <rect class="node" x="270" y="30" width="110" height="64" rx="8" />
-            <text x="325" y="58" text-anchor="middle" font-weight="600" font-size="14">Slave DB</text>
-            <text x="325" y="78" text-anchor="middle" font-size="11" fill="#94a3b8">Replika Data</text>
-            <path class="wire" d="M130 62 H270" />
-            <circle class="pkt a" cx="140" cy="62" r="5" />
-            <circle class="pkt b" cx="140" cy="62" r="5" />
-            <text x="200" y="50" text-anchor="middle" font-size="11" fill="#06b6d4">binlog</text>
-            <path class="wire" d="M325 94 V180" />
-            <circle class="pkt c" cx="325" cy="102" r="5" />
-            <text x="338" y="140" font-size="11" fill="#f59e0b">cron</text>
-            <rect class="node" x="250" y="180" width="140" height="56" rx="8" />
-            <text x="320" y="205" text-anchor="middle" font-weight="600" font-size="13">Backup</text>
-            <text x="320" y="222" text-anchor="middle" font-size="11" fill="#94a3b8">MariaDB Backup</text>
-            <text x="20" y="165" font-size="12" fill="#94a3b8">Backup terisolasi di Slave,</text>
-            <text x="20" y="185" font-size="12" fill="#94a3b8">kinerja Master tetap terjaga.</text>
+          <svg viewBox="0 0 400 250" role="img" aria-labelledby="dt">
+            <title id="dt">Simulasi Replikasi MariaDB Master-Slave dan Backup Terjadwal</title>
+            <defs>
+              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
+              </marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
+              </marker>
+            </defs>
+
+            <!-- Background Track Wires -->
+            <path d="M140 57 H250" stroke="#27272a" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+            <line x1="242" y1="57" x2="252" y2="57" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-cyan)" />
+
+            <path d="M320 90 V160" stroke="#27272a" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+            <line x1="320" y1="152" x2="320" y2="162" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-amber)" />
+
+            <!-- Animated Replikasi Packet 1 (Cyan) -->
+            <circle cy="57" r="4" fill="#38bdf8">
+              <animate attributeName="cx" from="140" to="250" dur="2s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" repeatCount="indefinite" />
+            </circle>
+
+            <!-- Animated Replikasi Packet 2 (Cyan, offset 1s) -->
+            <circle cy="57" r="4" fill="#38bdf8">
+              <animate attributeName="cx" from="140" to="250" dur="2s" begin="1s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="1s" repeatCount="indefinite" />
+            </circle>
+
+            <!-- Animated Backup Packet (Amber) -->
+            <circle cx="320" r="4" fill="#fbbf24">
+              <animate attributeName="cy" from="90" to="160" dur="2.8s" begin="0.5s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.8s" begin="0.5s" repeatCount="indefinite" />
+            </circle>
+
+            <!-- Badges -->
+            <rect x="156" y="36" width="82" height="20" rx="10" fill="#18181b" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" />
+            <text x="197" y="50" text-anchor="middle" font-size="10" font-weight="600" fill="#38bdf8">binlog sync</text>
+
+            <rect x="294" y="116" width="76" height="20" rx="10" fill="#18181b" stroke="rgba(251, 191, 36, 0.4)" stroke-width="1" />
+            <text x="332" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#fbbf24">cron daily</text>
+
+            <!-- Master Node -->
+            <g class="node-group">
+              <rect class="node" x="20" y="24" width="120" height="66" rx="8" />
+              <circle cx="34" cy="38" r="3" fill="#10b981">
+                <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
+              </circle>
+              <text x="78" y="51" text-anchor="middle" font-weight="700" font-size="13" fill="#fafafa">Master DB</text>
+              <text x="78" y="71" text-anchor="middle" font-size="11" fill="#a1a1aa">Production Server</text>
+            </g>
+
+            <!-- Slave Node -->
+            <g class="node-group">
+              <rect class="node" x="260" y="24" width="120" height="66" rx="8" />
+              <circle cx="274" cy="38" r="3" fill="#38bdf8">
+                <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.6s" repeatCount="indefinite" />
+              </circle>
+              <text x="320" y="51" text-anchor="middle" font-weight="700" font-size="13" fill="#fafafa">Slave DB</text>
+              <text x="320" y="71" text-anchor="middle" font-size="11" fill="#a1a1aa">Replika Data</text>
+            </g>
+
+            <!-- Storage Backup Node -->
+            <g class="node-group">
+              <rect class="node" x="250" y="170" width="140" height="58" rx="8" />
+              <circle cx="264" cy="184" r="3" fill="#fbbf24">
+                <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.2s" repeatCount="indefinite" />
+              </circle>
+              <text x="320" y="196" text-anchor="middle" font-weight="700" font-size="13" fill="#fafafa">Storage Backup</text>
+              <text x="320" y="214" text-anchor="middle" font-size="11" fill="#a1a1aa">MariaDB Backup</text>
+            </g>
+
+            <!-- Status Card -->
+            <rect class="note-box" x="20" y="162" width="180" height="66" rx="8" />
+            <circle cx="34" cy="181" r="3" fill="#10b981" />
+            <text x="44" y="185" font-size="11" font-weight="600" fill="#fafafa">High Availability</text>
+            <text x="34" y="202" font-size="10.5" fill="#a1a1aa">Backup terisolasi di Slave,</text>
+            <text x="34" y="217" font-size="10.5" fill="#a1a1aa">kinerja Master tetap aman.</text>
           </svg>
-          <figcaption class="cap mono">Arsitektur Replikasi & Backup MariaDB Otomatis (Skripsi 2026)</figcaption>
+          <figcaption class="cap">Simulasi Replikasi & Backup MariaDB Otomatis (Skripsi 2026)</figcaption>
         </figure>
       </div>
 
@@ -137,7 +197,7 @@
           <h3>Perancangan Sistem Backup Data Otomatis untuk Jaringan Hybrid</h3>
           <p>Skripsi D-IV TRKJ: Mengimplementasikan replikasi master-slave MariaDB di VPS Linux untuk sistem rumah
             sakit, dilengkapi pembackupan otomatis terisolasi agar kinerja master tetap optimal.</p>
-          <div class="tags mono">
+          <div class="tags">
             <span class="tag">MariaDB Replikasi</span>
             <span class="tag">MariaDB Backup</span>
             <span class="tag">Cron Job</span>
@@ -152,7 +212,7 @@
             <li>Pengujian dan analisis performa sistem pada jaringan hybrid.</li>
           </ul>
           <div style="margin-top:1.5rem;">
-            <a class="git-link mono" href="https://github.com/alnazirul/project-skripsi" target="_blank"
+            <a class="git-link" href="https://github.com/alnazirul/project-skripsi" target="_blank"
               rel="noopener noreferrer">Lihat di GitHub ↗</a>
           </div>
         </div>
@@ -161,16 +221,16 @@
       <div class="projects">
         <article>
           <div>
-            <div class="yr mono">2026</div>
+            <div class="yr">2026</div>
             <h3>Integrasi API Media Berbasis Laravel</h3>
             <p>Menghubungkan RESTful API YouTube ke aplikasi Laravel untuk optimasi fetching data, serta deployment
               mandiri di cloud.</p>
           </div>
           <div>
-            <div class="tags mono"><span class="tag">Laravel</span><span class="tag">REST API</span><span
-                class="tag">Cloud Deployment</span></div>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">REST API</span><span class="tag">Cloud
+                Deployment</span></div>
             <div class="project-footer">
-              <a class="git-link mono" href="https://github.com/alnazirul/music-sync" target="_blank"
+              <a class="git-link" href="https://github.com/alnazirul/music-sync" target="_blank"
                 rel="noopener noreferrer">Lihat di GitHub ↗</a>
             </div>
           </div>
@@ -178,51 +238,51 @@
 
         <article>
           <div>
-            <div class="yr mono">2025 – 2026</div>
+            <div class="yr">2025 – 2026</div>
             <h3>Instalasi Jaringan Lokal (LAN) Gedung Universitas</h3>
             <p>Merancang dan mengonfigurasi jaringan LAN berbasis MikroTik di Universitas Bumi Persada: router,
               subnetting, dan aturan kontrol akses.</p>
           </div>
           <div>
-            <div class="tags mono"><span class="tag">MikroTik</span><span class="tag">WinBox</span><span class="tag">LAN
+            <div class="tags"><span class="tag">MikroTik</span><span class="tag">WinBox</span><span class="tag">LAN
                 Routing</span></div>
           </div>
         </article>
 
         <article>
           <div>
-            <div class="yr mono">2025 – 2026</div>
+            <div class="yr">2025 – 2026</div>
             <h3>Sistem AI Deteksi Kecurangan Ujian</h3>
             <p>Berkontribusi dalam tim pengembang aplikasi pengawasan berbasis AI untuk mendeteksi kecurangan saat ujian
               secara real-time.</p>
           </div>
           <div>
-            <div class="tags mono"><span class="tag">Artificial Intelligence</span><span class="tag">Computer
+            <div class="tags"><span class="tag">Artificial Intelligence</span><span class="tag">Computer
                 Vision</span></div>
           </div>
         </article>
 
         <article>
           <div>
-            <div class="yr mono">2025 – 2026</div>
+            <div class="yr">2025 – 2026</div>
             <h3>Deteksi Dini Retinopati Diabetik</h3>
             <p>Mengembangkan model AI terapan untuk menganalisis dan mendeteksi kondisi retinopati diabetik secara dini
               dari citra retina.</p>
           </div>
           <div>
-            <div class="tags mono"><span class="tag">AI Medis</span><span class="tag">Image Processing</span></div>
+            <div class="tags"><span class="tag">AI Medis</span><span class="tag">Image Processing</span></div>
           </div>
         </article>
 
         <article>
           <div>
-            <div class="yr mono">2024</div>
+            <div class="yr">2024</div>
             <h3>IoT Monitoring & Kontrol Suhu Rumah Maggot</h3>
             <p>Sistem otomatisasi berbasis sensor untuk memantau dan mengontrol suhu lingkungan di rumah maggot demi
               optimasi budidaya.</p>
           </div>
           <div>
-            <div class="tags mono"><span class="tag">IoT</span><span class="tag">Sensors</span><span
+            <div class="tags"><span class="tag">IoT</span><span class="tag">Sensors</span><span
                 class="tag">Automation</span></div>
           </div>
         </article>
@@ -235,14 +295,14 @@
       <h2>Pengalaman Kerja & Magang</h2>
       <ol class="timeline">
         <li>
-          <div class="when mono">2025</div>
+          <div class="when">2025</div>
           <h3>Staf UPT Sistem Informasi (Magang) — Universitas Bumi Persada</h3>
           <p>Memelihara infrastruktur server dan laboratorium komputer, serta membantu perbaikan kesalahan sistem.
             Menginstal dan mengonfigurasi platform cloud Nextcloud melalui aaPanel di <code>simpan.unbp.ac.id</code>,
             lengkap dengan enkripsi SSL dan pengelolaan pengguna.</p>
         </li>
         <li>
-          <div class="when mono">2021</div>
+          <div class="when">2021</div>
           <h3>Praktik Kerja Industri (Prakerin) — PT Telekomunikasi Indonesia (Telkom) Pusat Lhokseumawe</h3>
           <p>Mendampingi teknisi menangani gangguan jaringan WiFi pelanggan, mendata ONT bermasalah di gudang, serta
             mendampingi inspeksi teknis ke ruang server IndiHome dan survei tower BTS.</p>
@@ -276,7 +336,7 @@
             <li>
               <strong>Politeknik Negeri Lhokseumawe</strong>
               <small>D-IV Teknologi Rekayasa Komputer Jaringan (2022 – 2026)</small>
-              <small class="mono" style="color:var(--teal);"><strong>IPK: 3.74 / 4.00</strong></small>
+              <small style="color:var(--ink); font-weight:600;">IPK: 3.74 / 4.00</small>
             </li>
             <li>
               <strong>SMK Negeri 1 Lhokseumawe</strong>
@@ -290,7 +350,7 @@
             <li>
               <strong>Sertifikasi Kompetensi Network Administrator Muda</strong>
               <small>BNSP / LSP Teknologi Digital (Agustus 2025 – Agustus 2028)</small>
-              <small class="mono" style="color:var(--emerald);">No. Reg. TIK 1565 36006 2025</small>
+              <small class="mono" style="color:var(--muted-light);">No. Reg. TIK 1565 36006 2025</small>
             </li>
             <li>
               <strong>Pelatihan Junior Network Administrator (VSGA DTS 2025)</strong>
@@ -315,7 +375,7 @@
       <p>Terbuka untuk kesempatan karir penuh waktu maupun proyek profesional di bidang <strong>Administrator Server,
           Administrasi Basis Data, Network Engineer, DevOps, atau App Developer</strong>.</p>
 
-      <div class="contact-info mono">
+      <div class="contact-info">
         <div style="display:flex; align-items:center; gap:0.5rem;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#10b981" aria-hidden="true">
             <path
@@ -325,7 +385,7 @@
             ↗</a>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
@@ -366,7 +426,7 @@
   </section>
 
   <footer>
-    <div class="wrap mono">
+    <div class="wrap">
       © 2026 Al Nazirul Mubin — System & Network Administrator.
     </div>
   </footer>
