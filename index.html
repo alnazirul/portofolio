@@ -231,6 +231,26 @@
         <article>
           <div>
             <div class="yr">2026</div>
+            <h3>Revitalisasi Infrastruktur Jaringan SMPIT Bunayya Lhokseumawe</h3>
+            <p>Membangun ulang jaringan lokal (LAN &amp; Wi-Fi) bersama tim cerdasweb.com untuk mendukung konektivitas
+              sekitar 150 pengguna selama ujian akhir semester.</p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">MikroTik</span>
+              <span class="tag">Simple Queue &amp; PCQ</span>
+              <span class="tag">Ruijie AP</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="detail-btn" data-project="smpit-bunayya">Lihat Detail &amp;
+                Dokumentasi</button>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <div class="yr">2025 - 2026</div>
             <h3>Integrasi API Media Berbasis Laravel</h3>
             <p>Menghubungkan RESTful API YouTube ke aplikasi Laravel untuk optimasi fetching data, serta deployment
               mandiri di cloud.</p>
@@ -268,6 +288,10 @@
           <div>
             <div class="tags"><span class="tag">Artificial Intelligence</span><span class="tag">Computer
                 Vision</span></div>
+            <div class="project-footer">
+              <button type="button" class="detail-btn" data-project="ai-exam-cheat">Lihat Detail &amp;
+                Dokumentasi</button>
+            </div>
           </div>
         </article>
 
@@ -280,6 +304,10 @@
           </div>
           <div>
             <div class="tags"><span class="tag">AI Medis</span><span class="tag">Image Processing</span></div>
+            <div class="project-footer">
+              <button type="button" class="detail-btn" data-project="retinopati-diabetik">Lihat Detail &amp;
+                Dokumentasi</button>
+            </div>
           </div>
         </article>
 
@@ -304,12 +332,22 @@
       <h2>Pengalaman Kerja & Magang</h2>
       <ol class="timeline">
         <li>
+          <div class="when">2026 - Present</div>
+          <h3>Network Administrator (Freelance) — CerdasWeb (cerdasweb.com)</h3>
+          <p>Bertanggung jawab memelihara dan memantau infrastruktur jaringan serta server untuk menjaga stabilitas dan
+            ketersediaan layanan digital klien. Lingkup pekerjaan meliputi konfigurasi perangkat MikroTik melalui
+            WinBox, pengelolaan bandwidth menggunakan Simple Queue dan PCQ, serta troubleshooting jaringan. Salah satu
+            proyek yang ditangani adalah peningkatan infrastruktur jaringan di SMPIT Bunayya Lhokseumawe, termasuk
+            konfigurasi tiga access point Ruijie RG-RAP2260(G) yang mendukung konektivitas sekitar 150 pengguna selama
+            pelaksanaan ujian akhir.</p>
+        </li>
+        <li>
           <div class="when">2025</div>
           <h3>Staf UPT Sistem Informasi (Magang) — Universitas Bumi Persada</h3>
           <p>Memelihara infrastruktur server dan laboratorium komputer, membantu perbaikan kesalahan sistem, serta
-            mengembangkan website kampus.
-            Menginstal dan mengonfigurasi platform cloud Nextcloud melalui aaPanel di <code>simpan.unbp.ac.id</code>,
-            lengkap dengan enkripsi SSL dan pengelolaan pengguna.</p>
+            mengembangkan website kampus. Menginstal dan mengonfigurasi platform cloud Nextcloud melalui aaPanel di
+            <code>simpan.unbp.ac.id</code>, lengkap dengan enkripsi SSL dan pengelolaan pengguna.
+          </p>
         </li>
         <li>
           <div class="when">2021</div>
@@ -332,11 +370,11 @@
         <dt>Jaringan</dt>
         <dd>MikroTik, WinBox, Cisco Packet Tracer, LAN Routing</dd>
         <dt>Cloud & Tools</dt>
-        <dd>Dasar AWS, Nextcloud, Docker, Git / GitHub</dd>
+        <dd>Dasar AWS, Nextcloud, Docker, Git / GitHub, MS Office</dd>
         <dt>Pengembangan</dt>
         <dd>Laravel (PHP), Flutter / Dart</dd>
         <dt>Bahasa & Soft Skills</dt>
-        <dd>Bahasa Indonesia, Bahasa Inggris (menengah), MS Office, Kerja Sama Tim, Manajemen Waktu</dd>
+        <dd>Bahasa Indonesia, Bahasa Inggris (menengah), Kerja Sama Tim, Manajemen Waktu</dd>
       </dl>
 
       <div class="two" style="margin-top:3.5rem">
@@ -359,17 +397,17 @@
           <ul>
             <li>
               <strong>Sertifikasi Kompetensi Network Administrator Muda</strong>
-              <small>BNSP / LSP Teknologi Digital (Agustus 2025 – Agustus 2028)</small>
+              <small>BNSP / LSP Teknologi Digital (2025)</small>
               <small class="mono" style="color:var(--muted-light);">No. 61200 3513 3 0151317 2025</small>
             </li>
             <li>
               <strong>Pelatihan Junior Network Administrator (VSGA DTS 2025)</strong>
-              <small>Komdigi — BBPSDMP Medan (Juli 2025 | 24 JP)</small>
+              <small>Komdigi — BBPSDMP Medan (2025 | 24 JP)</small>
               <small class="mono">No: 193106701040-12/VSGA/BLSDM.Komdigi/2025</small>
             </li>
             <li>
               <strong>Cloud Practitioner Essentials (AWS Cloud)</strong>
-              <small>Dicoding Academy (Juni 2024 – Juni 2027)</small>
+              <small>Dicoding Academy (2024)</small>
               <small class="mono"><a href="https://www.dicoding.com/certificates/MRZMYV9GKZYQ" target="_blank"
                   rel="noopener noreferrer">Credential ID: MRZMYV9GKZYQ ↗</a></small>
             </li>
@@ -451,6 +489,37 @@
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
+
+  <!-- Modal Detail Proyek -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modalYear" class="modal-year"></div>
+          <h3 id="modalTitle" class="modal-title"></h3>
+        </div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Tutup detail proyek">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc" class="modal-desc"></p>
+        <div id="modalListWrap" class="modal-section">
+          <h4>Ruang Lingkup Pekerjaan</h4>
+          <ul id="modalList" class="modal-list"></ul>
+        </div>
+        <div id="modalGalleryWrap" class="modal-section" hidden>
+          <h4>Dokumentasi</h4>
+          <div id="modalGallery" class="modal-gallery"></div>
+        </div>
+        <div id="modalTags" class="tags"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js" defer></script>
 </body>
