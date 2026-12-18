@@ -7,38 +7,42 @@
   <meta name="description"
     content="Portofolio Al Nazirul Mubin - Administrator Server Linux, Basis Data MySQL/MariaDB, dan Infrastruktur Jaringan MikroTik. Fresh Graduate D-IV TRKJ Politeknik Negeri Lhokseumawe.">
   <meta name="author" content="Al Nazirul Mubin">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#070707">
   <meta property="og:title" content="Al Nazirul Mubin | Portofolio">
   <meta property="og:description"
     content="Portofolio Administrator Server, Basis Data & Infrastruktur Jaringan. Fresh Graduate D-IV TRKJ Politeknik Negeri Lhokseumawe.">
   <meta property="og:type" content="website">
   <title>Al Nazirul Mubin | Portofolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Mona+Sans:wdth,wght@75..125,400..800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <a class="skip" href="#main">Lewati ke konten utama</a>
+
   <header class="top">
     <div class="wrap nav-inner">
-      <strong>Al Nazirul Mubin</strong>
+      <a href="#main" class="brand">Al Nazirul Mubin</a>
 
       <!-- Tombol Hamburger (Hanya muncul di Mobile) -->
       <button id="menuToggle" class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
         aria-controls="primaryNav">
-        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
+        <span class="menu-label">Menu</span>
       </button>
 
       <nav id="primaryNav" aria-label="Navigasi utama">
@@ -53,29 +57,25 @@
 
   <div class="wrap">
 
-    <main>
+    <main id="main" tabindex="-1">
       <div class="hero">
         <div>
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>Open for Work / Available for Hire</span>
-          </div>
-
           <div class="hero-header">
             <div class="profile-img-container">
-              <img class="profile-img" src="profile.jpg" alt="Foto Profil Al Nazirul Mubin"
-                onerror="this.onerror=null;this.src='https://placehold.co/150x150/18181b/fafafa?text=ANM';">
+              <img class="profile-img" src="profile.jpg" alt="Foto Profil Al Nazirul Mubin" width="100" height="100"
+                fetchpriority="high"
+                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23141612%22/%3E%3Ctext x=%2250%22 y=%2256%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2228%22 fill=%22%23ECEDE2%22%3EANM%3C/text%3E%3C/svg%3E';">
             </div>
             <div>
-              <div class="hero-tag">Fresh Graduate D-IV TRKJ</div>
+              <div class="hero-tag mono">Fresh Graduate D-IV TRKJ</div>
               <h2 class="hero-name">Al Nazirul Mubin</h2>
             </div>
           </div>
 
-          <h1>Administrasi Server, Basis Data & Infrastruktur Jaringan</h1>
+          <h1>Administrasi Server, Basis Data &amp; Infrastruktur Jaringan</h1>
           <p class="lead">Lulusan D-IV Teknologi Rekayasa Komputer Jaringan, Politeknik Negeri Lhokseumawe (IPK 3,74).
             Berfokus pada administrasi server Linux, MySQL/MariaDB, jaringan MikroTik, cloud computing, serta
-            pengembangan aplikasi Web/Mobile (Laravel & Flutter).</p>
+            pengembangan aplikasi Web/Mobile (Laravel &amp; Flutter).</p>
 
           <div class="btns">
             <a class="btn main" href="#proyek">Lihat Proyek</a>
@@ -87,96 +87,134 @@
         </div>
 
         <figure class="diagram" style="margin:0">
-          <svg viewBox="0 0 400 250" role="img" aria-labelledby="dt">
+          <div class="diagram-head">
+            <span class="mono diagram-label">Topologi Skripsi</span>
+            <!-- <button id="diagramToggle" type="button" class="diagram-toggle" aria-pressed="false">Jeda Simulasi</button> -->
+          </div>
+          <svg id="replicationDiagram" viewBox="0 0 440 276" role="img" aria-labelledby="dt">
             <title id="dt">Simulasi Replikasi MariaDB Master-Slave dan Backup Terjadwal</title>
             <defs>
-              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
+              <marker id="arrow-volt" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
                 orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#D7E881" />
               </marker>
-              <marker id="arrow-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
+              <marker id="arrow-dim" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
                 orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#A3C074" />
               </marker>
             </defs>
 
-            <!-- Background Track Wires -->
-            <path d="M140 57 H250" stroke="#27272a" stroke-width="2" stroke-dasharray="4 4" fill="none" />
-            <line x1="242" y1="57" x2="252" y2="57" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-cyan)" />
+            <!-- Connector 1: Master -> Slave (clear of label) -->
+            <path d="M174 62 H262" stroke="rgba(236, 237, 226, 0.16)" stroke-width="2" stroke-dasharray="4 4"
+              fill="none" />
+            <line x1="252" y1="62" x2="264" y2="62" stroke="#D7E881" stroke-width="2" marker-end="url(#arrow-volt)" />
 
-            <path d="M320 90 V160" stroke="#27272a" stroke-width="2" stroke-dasharray="4 4" fill="none" />
-            <line x1="320" y1="152" x2="320" y2="162" stroke="#fbbf24" stroke-width="2"
-              marker-end="url(#arrow-amber)" />
+            <!-- Connector 2: Slave -> Backup (clear of label) -->
+            <path d="M346 104 V172" stroke="rgba(236, 237, 226, 0.16)" stroke-width="2" stroke-dasharray="4 4"
+              fill="none" />
+            <line x1="346" y1="162" x2="346" y2="174" stroke="#A3C074" stroke-width="2" marker-end="url(#arrow-dim)" />
 
-            <!-- Animated Replikasi Packet 1 (Cyan) -->
-            <circle cy="57" r="4" fill="#38bdf8">
-              <animate attributeName="cx" from="140" to="250" dur="2s" repeatCount="indefinite" />
+            <!-- Label 1: Positioned cleanly ABOVE horizontal wire -->
+            <rect x="180" y="28" width="80" height="22" rx="6" fill="#070707" stroke="rgba(215, 232, 129, 0.4)"
+              stroke-width="1" />
+            <text x="220" y="42.5" text-anchor="middle" font-size="10" font-weight="600" fill="#D7E881">binlog
+              sync</text>
+
+            <!-- Label 2: Positioned cleanly TO THE LEFT of vertical wire -->
+            <rect x="242" y="127" width="90" height="22" rx="6" fill="#070707" stroke="rgba(163, 192, 116, 0.4)"
+              stroke-width="1" />
+            <circle cx="255" cy="138" r="5" fill="none" stroke="#A3C074" stroke-width="1.3" />
+            <polyline points="255,135 255,138 257.5,139.5" fill="none" stroke="#A3C074" stroke-width="1.3"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <text x="294" y="141.5" text-anchor="middle" font-size="10" font-weight="600" fill="#A3C074">cron
+              daily</text>
+
+            <!-- Animated Replication Packets (Master -> Slave) -->
+            <circle class="svg-anim-pkt" cy="62" r="4" fill="#D7E881">
+              <animate attributeName="cx" from="176" to="262" dur="2s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s"
                 repeatCount="indefinite" />
             </circle>
-
-            <!-- Animated Replikasi Packet 2 (Cyan, offset 1s) -->
-            <circle cy="57" r="4" fill="#38bdf8">
-              <animate attributeName="cx" from="140" to="250" dur="2s" begin="1s" repeatCount="indefinite" />
+            <circle class="svg-anim-pkt" cy="62" r="4" fill="#D7E881">
+              <animate attributeName="cx" from="176" to="262" dur="2s" begin="1s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="1s"
                 repeatCount="indefinite" />
             </circle>
 
-            <!-- Animated Backup Packet (Amber) -->
-            <circle cx="320" r="4" fill="#fbbf24">
-              <animate attributeName="cy" from="90" to="160" dur="2.8s" begin="0.5s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.8s" begin="0.5s"
+            <!-- Animated Backup Packet (Slave -> Backup) -->
+            <circle class="svg-anim-pkt" cx="346" r="4" fill="#A3C074">
+              <animate attributeName="cy" from="106" to="172" dur="2.6s" begin="0.4s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.6s" begin="0.4s"
                 repeatCount="indefinite" />
             </circle>
 
-            <!-- Badges -->
-            <rect x="156" y="36" width="82" height="20" rx="10" fill="#18181b" stroke="rgba(56, 189, 248, 0.4)"
-              stroke-width="1" />
-            <text x="197" y="50" text-anchor="middle" font-size="10" font-weight="600" fill="#38bdf8">binlog sync</text>
-
-            <rect x="294" y="116" width="76" height="20" rx="10" fill="#18181b" stroke="rgba(251, 191, 36, 0.4)"
-              stroke-width="1" />
-            <text x="332" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#fbbf24">cron daily</text>
-
-            <!-- Master Node -->
+            <!-- Node 1: Master DB -->
             <g class="node-group">
-              <rect class="node" x="20" y="24" width="120" height="66" rx="8" />
-              <circle cx="34" cy="38" r="3" fill="#10b981">
-                <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
-              </circle>
-              <text x="78" y="51" text-anchor="middle" font-weight="700" font-size="13" fill="#fafafa">Master DB</text>
-              <text x="78" y="71" text-anchor="middle" font-size="11" fill="#a1a1aa">Production Server</text>
+              <rect class="node" x="16" y="20" width="158" height="84" rx="12" />
+              <rect x="28" y="34" width="32" height="32" rx="8" fill="rgba(215, 232, 129, 0.1)"
+                stroke="rgba(215, 232, 129, 0.35)" stroke-width="1" />
+              <!-- Database Icon -->
+              <ellipse cx="44" cy="43" rx="8" ry="3.2" fill="none" stroke="#D7E881" stroke-width="1.6" />
+              <path d="M36 43 v7 c0 1.8 3.6 3.2 8 3.2 s8 -1.4 8 -3.2 v-7" fill="none" stroke="#D7E881"
+                stroke-width="1.6" />
+              <path d="M36 50 v6.5 c0 1.8 3.6 3.2 8 3.2 s8 -1.4 8 -3.2 v-6.5" fill="none" stroke="#D7E881"
+                stroke-width="1.6" />
+              <text x="70" y="47" font-weight="700" font-size="13.5" fill="#ECEDE2">Master DB</text>
+              <text x="70" y="64" font-size="11" fill="#a4a59d">Server Utama</text>
+              <rect x="28" y="76" width="134" height="18" rx="4" fill="rgba(236, 237, 226, 0.04)" />
+              <circle cx="38" cy="85" r="2.5" fill="#D7E881" />
+              <text x="46" y="88.5" font-size="10" fill="#a4a59d">Tulis &amp; Baca Aktif</text>
             </g>
 
-            <!-- Slave Node -->
+            <!-- Node 2: Slave DB -->
             <g class="node-group">
-              <rect class="node" x="260" y="24" width="120" height="66" rx="8" />
-              <circle cx="274" cy="38" r="3" fill="#38bdf8">
-                <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.6s" repeatCount="indefinite" />
-              </circle>
-              <text x="320" y="51" text-anchor="middle" font-weight="700" font-size="13" fill="#fafafa">Slave DB</text>
-              <text x="320" y="71" text-anchor="middle" font-size="11" fill="#a1a1aa">Replika Data</text>
+              <rect class="node" x="266" y="20" width="158" height="84" rx="12" />
+              <rect x="278" y="34" width="32" height="32" rx="8" fill="rgba(163, 192, 116, 0.1)"
+                stroke="rgba(163, 192, 116, 0.35)" stroke-width="1" />
+              <!-- Replica Server Icon -->
+              <rect x="286" y="41" width="16" height="7" rx="2" fill="none" stroke="#A3C074" stroke-width="1.5" />
+              <rect x="286" y="51" width="16" height="7" rx="2" fill="none" stroke="#A3C074" stroke-width="1.5" />
+              <circle cx="290" cy="44.5" r="1" fill="#A3C074" />
+              <circle cx="290" cy="54.5" r="1" fill="#A3C074" />
+              <text x="320" y="47" font-weight="700" font-size="13.5" fill="#ECEDE2">Slave DB</text>
+              <text x="320" y="64" font-size="11" fill="#a4a59d">Replika Real-Time</text>
+              <rect x="278" y="76" width="134" height="18" rx="4" fill="rgba(236, 237, 226, 0.04)" />
+              <circle cx="288" cy="85" r="2.5" fill="#A3C074" />
+              <text x="296" y="88.5" font-size="10" fill="#a4a59d">Sinkron Otomatis</text>
             </g>
 
-            <!-- Storage Backup Node -->
+            <!-- Node 3: Storage Backup -->
             <g class="node-group">
-              <rect class="node" x="250" y="170" width="140" height="58" rx="8" />
-              <circle cx="264" cy="184" r="3" fill="#fbbf24">
-                <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.2s" repeatCount="indefinite" />
-              </circle>
-              <text x="320" y="196" text-anchor="middle" font-weight="700" font-size="13" fill="#fafafa">Storage
-                Backup</text>
-              <text x="320" y="214" text-anchor="middle" font-size="11" fill="#a1a1aa">MariaDB Backup</text>
+              <rect class="node" x="256" y="176" width="168" height="82" rx="12" />
+              <rect x="268" y="190" width="32" height="32" rx="8" fill="rgba(163, 192, 116, 0.1)"
+                stroke="rgba(163, 192, 116, 0.35)" stroke-width="1" />
+              <!-- Archive / Backup Drive Icon -->
+              <rect x="276" y="198" width="16" height="4.5" rx="1.2" fill="none" stroke="#A3C074" stroke-width="1.5" />
+              <path d="M277.5 202.5 v9.5 a1.5 1.5 0 0 0 1.5 1.5 h10 a1.5 1.5 0 0 0 1.5 -1.5 v-9.5" fill="none"
+                stroke="#A3C074" stroke-width="1.5" />
+              <line x1="281.5" y1="207" x2="286.5" y2="207" stroke="#A3C074" stroke-width="1.5"
+                stroke-linecap="round" />
+              <text x="310" y="203" font-weight="700" font-size="13.5" fill="#ECEDE2">Storage Backup</text>
+              <text x="310" y="220" font-size="11" fill="#a4a59d">MariaDB Backup</text>
+              <rect x="268" y="232" width="144" height="16" rx="4" fill="rgba(236, 237, 226, 0.04)" />
+              <text x="276" y="243.5" font-size="10" fill="#a4a59d">Arsip Terjadwal Aman</text>
             </g>
 
-            <!-- Status Card -->
-            <rect class="note-box" x="20" y="162" width="180" height="66" rx="8" />
-            <circle cx="34" cy="181" r="3" fill="#10b981" />
-            <text x="44" y="185" font-size="11" font-weight="600" fill="#fafafa">High Availability</text>
-            <text x="34" y="202" font-size="10.5" fill="#a1a1aa">Backup terisolasi di Slave,</text>
-            <text x="34" y="217" font-size="10.5" fill="#a1a1aa">kinerja Master tetap aman.</text>
+            <!-- Info Card: High Availability -->
+            <rect class="note-box" x="16" y="176" width="214" height="82" rx="12" />
+            <rect x="28" y="190" width="28" height="28" rx="7" fill="rgba(215, 232, 129, 0.1)"
+              stroke="rgba(215, 232, 129, 0.35)" stroke-width="1" />
+            <!-- Shield Check Icon -->
+            <path d="M42 196 l7 3 v5 c0 4.5 -3 7.5 -7 9 c-4 -1.5 -7 -4.5 -7 -9 v-5 z" fill="none" stroke="#D7E881"
+              stroke-width="1.5" stroke-linejoin="round" />
+            <polyline points="39,204.5 41.2,206.7 45.2,202.2" fill="none" stroke="#D7E881" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <text x="64" y="203" font-size="12" font-weight="700" fill="#ECEDE2">High Availability</text>
+            <text x="64" y="218" font-size="10" fill="#a4a59d">Isolasi Beban Backup</text>
+            <text x="28" y="236" font-size="10.5" fill="#a4a59d">Proses backup berjalan di Slave,</text>
+            <text x="28" y="250" font-size="10.5" fill="#a4a59d">kinerja Master tetap optimal.</text>
           </svg>
-          <figcaption class="cap">Simulasi Replikasi & Backup MariaDB Otomatis (Skripsi 2026)</figcaption>
+          <figcaption class="cap">Simulasi Replikasi &amp; Backup MariaDB Otomatis (Skripsi 2026)</figcaption>
         </figure>
       </div>
 
@@ -187,12 +225,12 @@
           <span class="stat-label">IPK D-IV TRKJ Politeknik Negeri Lhokseumawe</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value mono">3+</span>
-          <span class="stat-label">Sertifikasi Nasional & Cloud (BNSP, VSGA, AWS)</span>
+          <span class="stat-value mono">3</span>
+          <span class="stat-label">Sertifikasi Nasional &amp; Cloud (BNSP, VSGA, AWS)</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value mono">6+</span>
-          <span class="stat-label">Proyek Infrastruktur, Server & Sistem AI</span>
+          <span class="stat-value mono">7</span>
+          <span class="stat-label">Proyek Infrastruktur, Server &amp; Sistem AI</span>
         </div>
       </div>
     </main>
@@ -333,7 +371,7 @@
       <ol class="timeline">
         <li>
           <div class="when">2026 - Present</div>
-          <h3>Network Administrator (Freelance) — CerdasWeb (cerdasweb.com)</h3>
+          <h3>Network Administrator (Freelance), CerdasWeb (cerdasweb.com)</h3>
           <p>Bertanggung jawab memelihara dan memantau infrastruktur jaringan serta server untuk menjaga stabilitas dan
             ketersediaan layanan digital klien. Lingkup pekerjaan meliputi konfigurasi perangkat MikroTik melalui
             WinBox, pengelolaan bandwidth menggunakan Simple Queue dan PCQ, serta troubleshooting jaringan. Salah satu
@@ -343,7 +381,7 @@
         </li>
         <li>
           <div class="when">2025</div>
-          <h3>Staf UPT Sistem Informasi (Magang) — Universitas Bumi Persada</h3>
+          <h3>Staf UPT Sistem Informasi (Magang), Universitas Bumi Persada</h3>
           <p>Memelihara infrastruktur server dan laboratorium komputer, membantu perbaikan kesalahan sistem, serta
             mengembangkan website kampus. Menginstal dan mengonfigurasi platform cloud Nextcloud melalui aaPanel di
             <code>simpan.unbp.ac.id</code>, lengkap dengan enkripsi SSL dan pengelolaan pengguna.
@@ -351,7 +389,7 @@
         </li>
         <li>
           <div class="when">2021</div>
-          <h3>Praktik Kerja Industri (Prakerin) — PT Telekomunikasi Indonesia (Telkom) Pusat Lhokseumawe</h3>
+          <h3>Praktik Kerja Industri (Prakerin), PT Telekomunikasi Indonesia (Telkom) Pusat Lhokseumawe</h3>
           <p>Mendampingi teknisi menangani gangguan jaringan WiFi pelanggan, mendata ONT bermasalah di gudang, serta
             mendampingi inspeksi teknis ke ruang server IndiHome dan survei tower BTS.</p>
         </li>
@@ -402,7 +440,7 @@
             </li>
             <li>
               <strong>Pelatihan Junior Network Administrator (VSGA DTS 2025)</strong>
-              <small>Komdigi — BBPSDMP Medan (2025 | 24 JP)</small>
+              <small>Komdigi, BBPSDMP Medan (2025 | 24 JP)</small>
               <small class="mono">No: 193106701040-12/VSGA/BLSDM.Komdigi/2025</small>
             </li>
             <li>
@@ -425,7 +463,7 @@
 
       <div class="contact-info">
         <div style="display:flex; align-items:center; gap:0.5rem;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#10b981" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.205 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
           </svg>
@@ -449,14 +487,14 @@
           </button>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#f8fafc" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
           </svg>
           GitHub: <a href="https://github.com/alnazirul" target="_blank" rel="noopener noreferrer">alnazirul ↗</a>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
           </svg>
@@ -465,17 +503,12 @@
         </div>
       </div>
 
-      <!-- <div class="btns" style="margin-top:1.5rem;">
-        <a class="btn main" href="mailto:alnazirul.work@gmail.com">Kirim Email</a>
-        <a class="btn" href="https://wa.me/6285117733040" target="_blank" rel="noopener noreferrer">Chat WhatsApp ↗</a>
-        <a class="btn" href="https://github.com/alnazirul" target="_blank" rel="noopener noreferrer">Profil GitHub ↗</a>
-      </div> -->
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      © 2026 Al Nazirul Mubin — System & Network Administrator.
+      © 2026 Al Nazirul Mubin. System &amp; Network Administrator.
     </div>
   </footer>
 

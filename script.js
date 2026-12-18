@@ -1,32 +1,49 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Stagger delay kartu proyek
-  const projectCards = document.querySelectorAll(".projects article");
-  projectCards.forEach((card, index) => {
-    card.style.transitionDelay = `${(index % 3) * 100}ms`;
-  });
-
-  // 2. Elemen efek timbul (scroll reveal)
-  const targets = document.querySelectorAll(
-    "section h2, .featured, .projects article, .timeline li, dl.skills dt, dl.skills dd, .two > div, .contact .btns"
-  );
+  // 1. Scroll reveal untuk kontainer section utama
+  const targets = document.querySelectorAll("section > .wrap");
   targets.forEach((el) => el.classList.add("reveal"));
 
-  // 3. Intersection Observer (efek muncul sekali tanpa flicker saat scroll balik)
+  // 2. Intersection Observer (efek muncul sekali)
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("active");
-          setTimeout(() => {
-            entry.target.style.transitionDelay = "0ms";
-          }, 750);
           observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.05, rootMargin: "0px 0px 50px 0px" }
+    { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
   );
   targets.forEach((el) => observer.observe(el));
+
+  // 3. Kontrol Jeda/Putar Simulasi Diagram SVG (R-39)
+  const diagramSvg = document.getElementById("replicationDiagram");
+  const diagramToggle = document.getElementById("diagramToggle");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (diagramSvg && diagramToggle) {
+    const setSimulationPaused = (paused) => {
+      if (paused) {
+        if (typeof diagramSvg.pauseAnimations === "function") diagramSvg.pauseAnimations();
+        diagramToggle.setAttribute("aria-pressed", "true");
+        diagramToggle.textContent = "Putar Simulasi";
+      } else {
+        if (typeof diagramSvg.unpauseAnimations === "function") diagramSvg.unpauseAnimations();
+        diagramToggle.setAttribute("aria-pressed", "false");
+        diagramToggle.textContent = "Jeda Simulasi";
+      }
+    };
+
+    if (prefersReducedMotion) {
+      setSimulationPaused(true);
+    }
+
+    diagramToggle.addEventListener("click", () => {
+      const isPaused = diagramToggle.getAttribute("aria-pressed") === "true";
+      setSimulationPaused(!isPaused);
+    });
+  }
 
   // 4. Sticky Header, Back to Top, & Scrollspy (Tunggal & Throttled via requestAnimationFrame)
   const header = document.querySelector("header.top");
@@ -204,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
       year: "2025 – 2026",
       title: "Deteksi Dini Retinopati Diabetik",
       description:
-        "Mengembangkan model AI terapan untuk menganalisis dan mendeteksi kondisi retinopati diabetik secara dini dari citra fundus retina.",
+        "Mengembangkan model AI terapan untuk menganalisis dan mendeteksi kondisi retinopati diabetik secara dini dari citra fundus retina, dengan dipimpin langsung oleh Bapak Muhammad Kahfi Aulia, M.Cs. sebagai kepala proyek.",
       tasks: [
         "Melakukan pra-pemrosesan dan augmentasi dataset citra fundus retina.",
         "Melatih serta mengevaluasi model klasifikasi berbasis deep learning.",
@@ -265,6 +282,12 @@ document.addEventListener("DOMContentLoaded", () => {
         img.src = imgData.src;
         img.alt = imgData.caption || data.title;
         img.loading = "lazy";
+        img.addEventListener("error", () => {
+          const errBox = document.createElement("div");
+          errBox.className = "modal-img-error";
+          errBox.textContent = "Gambar dokumentasi gagal dimuat.";
+          img.replaceWith(errBox);
+        });
         fig.appendChild(img);
 
         if (imgData.caption) {
@@ -323,8 +346,25 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hidden) {
+      if (modal.hidden) return;
+      if (e.key === "Escape") {
         closeProjectModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = modal.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
