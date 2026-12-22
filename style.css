@@ -504,7 +504,7 @@ section {
   border-top: 1px solid var(--line);
 }
 
-section > .wrap > h2 {
+section>.wrap>h2 {
   font-size: clamp(1.55rem, 3vw, 2.05rem);
   font-weight: 700;
   font-stretch: 115%;
@@ -814,7 +814,7 @@ dl.skills dd {
   font-size: 0.94rem;
 }
 
-.contact-info > div {
+.contact-info>div {
   min-height: 44px;
 }
 
@@ -1222,6 +1222,7 @@ body.modal-open {
     opacity: 0;
     transform: translateY(-6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1229,6 +1230,7 @@ body.modal-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .reveal,
   .back-to-top,
   .modal-backdrop,
