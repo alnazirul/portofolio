@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Foto dokumentasi:
       images: [
         { src: "projects/1/smpit-topologi.png", caption: "Visualisasi Topologi Jaringan SMPIT Bunayya Lhokseumawe" },
-        { src: "projects/1/konfigurasi-simplequeue-pcq.png", caption: "Konfigurasi Simple Queue & PCQ" }
+        { src: "projects/1/konfigurasi-simplequeue-pcq.png", caption: "Konfigurasi Simple Queue & PCQ" },
       ]
     },
     "ai-exam-cheat": {
@@ -234,7 +234,51 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
       images: [
         { src: "projects/3/antarmuka-dashboard.png", caption: "Tampilan Antarmuka Aplikasi" },
-        { src: "projects/3/result-deteksi-retinopati.png", caption: "Hasil Prediksi dari Citra Retina" }
+        { src: "projects/3/result-deteksi-retinopati.png", caption: "Hasil Prediksi dari Citra Retina" },
+        { src: "projects/3/foto-presentasi.jpeg", caption: "Presentasi Hasil Akhir" },
+      ]
+    },
+    "iot-maggot": {
+      year: "2024",
+      title: "IoT Monitoring & Kontrol Suhu Rumah Maggot",
+      description:
+        "Sistem monitoring dan otomatisasi kendali suhu berbasis mikrokontroler WeMos D1 (ESP8266) yang terhubung ke aplikasi Blynk untuk menjaga kestabilan suhu dan kelembapan lingkungan budidaya maggot.",
+      tasks: [
+        "Merancang skema rangkaian dan menghubungkan sensor suhu & kelembapan DHT22 ke board WeMos D1.",
+        "Mengintegrasikan dua modul relay 1-channel untuk mengendalikan kipas pendingin dan lampu pemanas secara otomatis.",
+        "Menghubungkan perangkat ke platform IoT Blynk untuk pemantauan data sensor dan kontrol jarak jauh."
+      ],
+      tags: [
+        "IoT",
+        "WeMos D1",
+        "DHT22",
+        "Relay Module",
+        "Blynk"
+      ],
+      images: [
+        { src: "projects/4/wiring-diagram.jpg", caption: "Wiring Diagram Sistem" }
+      ]
+    },
+    "unbp-lan": {
+      year: "2025 – 2026",
+      title: "Instalasi Jaringan Lokal (LAN) Gedung Universitas",
+      description:
+        "Merancang, memasang, dan mengonfigurasi infrastruktur jaringan lokal (LAN) berbasis MikroTik untuk tiga gedung perkuliahan di Universitas Bumi Persada, yaitu Gedung D, Gedung E, dan Gedung F.",
+      tasks: [
+        "Melakukan instalasi dan penataan jaringan lokal (LAN) untuk mencakup area Gedung D, Gedung E, dan Gedung F.",
+        "Mengonfigurasi router MikroTik melalui WinBox termasuk routing dan pembagian subnetting tiap gedung.",
+        "Melakukan penarikan kabel, terminasi konektor, serta pengujian konektivitas antar-ruangan di ketiga gedung."
+      ],
+      tags: [
+        "MikroTik",
+        "WinBox",
+        "LAN Routing",
+        "Subnetting"
+      ],
+      images: [
+        { src: "projects/5/instalasi-dan-manajemen-switch.jpg", caption: "Instalasi kabel UTP dan Manajemen Switch" },
+        { src: "projects/5/pengujian-dan-pengecekan-perangkat.jpg", caption: "Pengujian dan Pengujian Perangkat" },
+        { src: "projects/5/proses-pemasangan-dan-pengecekan-ap.jpg", caption: "Proses Pemasangan dan Pengecekan Access Point" },
       ]
     }
   };
