@@ -294,6 +294,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalGallery = document.getElementById("modalGallery");
   const modalTags = document.getElementById("modalTags");
   let lastTriggerBtn = null;
+  const lightbox = document.getElementById("imageLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+  let lastImgTrigger = null;
+
+  const openLightbox = (src, caption, triggerEl) => {
+    if (!lightbox || !lightboxImg) return;
+    lastImgTrigger = triggerEl || null;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || "Dokumentasi proyek";
+    lightboxCaption.textContent = caption || "";
+    lightbox.hidden = false;
+    requestAnimationFrame(() => lightbox.classList.add("open"));
+    lightboxClose.focus();
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.classList.remove("open");
+    setTimeout(() => {
+      lightbox.hidden = true;
+      lightboxImg.src = "";
+      lightboxCaption.textContent = "";
+      if (lastImgTrigger) {
+        lastImgTrigger.focus();
+        lastImgTrigger = null;
+      }
+    }, 200);
+  };
 
   const openProjectModal = (key, triggerBtn) => {
     const data = projectDetails[key];
@@ -326,6 +356,16 @@ document.addEventListener("DOMContentLoaded", () => {
         img.src = imgData.src;
         img.alt = imgData.caption || data.title;
         img.loading = "lazy";
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", `Perbesar gambar: ${imgData.caption || data.title}`);
+        img.addEventListener("click", () => openLightbox(imgData.src, imgData.caption || "", img));
+        img.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(imgData.src, imgData.caption || "", img);
+          }
+        });
         img.addEventListener("error", () => {
           const errBox = document.createElement("div");
           errBox.className = "modal-img-error";
@@ -382,6 +422,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  if (lightbox && lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
   if (modal && modalClose) {
     modalClose.addEventListener("click", closeProjectModal);
     modal.addEventListener("click", (e) => {
@@ -390,6 +439,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
     document.addEventListener("keydown", (e) => {
+      // Prioritaskan tutup lightbox dulu jika sedang terbuka
+      if (lightbox && !lightbox.hidden) {
+        if (e.key === "Escape") {
+          closeLightbox();
+        }
+        return;
+      }
+
       if (modal.hidden) return;
       if (e.key === "Escape") {
         closeProjectModal();
